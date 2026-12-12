@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8">
@@ -2555,6 +2555,30 @@
               不写 :root 变量、不占用 .btn/.card 等通用类 → 对论坛主题零影响
          ===================================================================== -->
     <link rel="stylesheet" href="assets/css/poster.css">
+    <!-- v3 新增：游戏盒海报（局部样式，qm-gb- 前缀，不改动论坛既有样式） -->
+    <style>
+        .qm-gb-banner{position:relative;display:flex;align-items:center;gap:20px;margin:18px 0 16px;padding:22px 26px;border-radius:20px;overflow:hidden;text-decoration:none;color:#eaf6ff;background:linear-gradient(115deg,#0b1522 0%,#15305c 46%,#2a1b3d 100%);border:1px solid rgba(120,190,255,.28);box-shadow:0 12px 40px rgba(10,30,60,.45),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+        .qm-gb-banner:hover{transform:translateY(-2px);border-color:rgba(140,215,255,.55);box-shadow:0 20px 52px rgba(20,70,140,.55)}
+        .qm-gb-banner:focus-visible{outline:2px solid #6fd0ff;outline-offset:3px}
+        .qm-gb-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 220px at 86% 118%,rgba(80,200,255,.22),transparent 72%),radial-gradient(420px 190px at 8% -32%,rgba(190,120,255,.18),transparent 72%);pointer-events:none}
+        .qm-gb-body{position:relative;display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-width:0}
+        .qm-gb-tag{font-size:11.5px;letter-spacing:.14em;font-weight:700;color:#8fd3ff;text-transform:uppercase}
+        .qm-gb-title{font-size:clamp(17px,2.2vw,25px);font-weight:800;letter-spacing:.02em;line-height:1.25;background:linear-gradient(92deg,#ffffff,#bfe6ff 55%,#d8b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .qm-gb-sub{font-size:12.5px;line-height:1.7;color:#a9c2d8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .qm-gb-cta{display:inline-flex;align-items:center;gap:6px;margin-top:6px;align-self:flex-start;padding:7px 16px;border-radius:999px;font-size:12.5px;font-weight:700;color:#04121f;background:linear-gradient(92deg,#7fe0ff,#9ad0ff);box-shadow:0 6px 18px rgba(80,190,255,.35)}
+        .qm-gb-banner:hover .qm-gb-cta{background:linear-gradient(92deg,#a7ebff,#c0dcff)}
+        .qm-gb-art{position:relative;flex:0 0 auto;width:150px;height:110px;display:flex;align-items:center;justify-content:center}
+        .qm-gb-ring{position:absolute;width:120px;height:120px;border-radius:50%;border:1px dashed rgba(140,210,255,.45);animation:qmGbSpin 16s linear infinite}
+        .qm-gb-ring2{width:84px;height:84px;border-style:solid;border-color:rgba(190,150,255,.4);animation-direction:reverse;animation-duration:11s}
+        .qm-gb-core{position:relative;font-size:40px;line-height:1;filter:drop-shadow(0 6px 14px rgba(90,190,255,.5))}
+        @keyframes qmGbSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+        @media (max-width:640px){
+            .qm-gb-banner{padding:16px 18px;gap:12px}
+            .qm-gb-art{display:none}
+            .qm-gb-sub{white-space:normal}
+        }
+        @media (prefers-reduced-motion:reduce){.qm-gb-ring{animation:none}}
+    </style>
 </head>
 <body>
     <div class="container">
@@ -2586,6 +2610,20 @@
             <span>积分 <strong id="myTotalPoints">0</strong></span>
             <span>收藏 <strong id="myFavCount">0</strong></span>
         </div>
+
+        <a class="qm-gb-banner" href="https://3880374029-sketch.github.io/qmnb/" target="_blank" rel="noopener noreferrer" aria-label="打开游戏盒（在线版）">
+            <span class="qm-gb-body">
+                <span class="qm-gb-tag">🎮 游戏盒 · 5 款网页游戏</span>
+                <strong class="qm-gb-title">3D 暗影收割者 · 末日围城</strong>
+                <span class="qm-gb-sub">第三人称 3D 射击 · FPS 掩体碰撞 · 星际幸存者 · 肚脐之战 · 暗火协议 —— 点开即玩，无需安装</span>
+                <span class="qm-gb-cta">打开游戏盒 →</span>
+            </span>
+            <span class="qm-gb-art" aria-hidden="true">
+                <span class="qm-gb-ring"></span>
+                <span class="qm-gb-ring qm-gb-ring2"></span>
+                <span class="qm-gb-core">🎮</span>
+            </span>
+        </a>
 
         <!-- =================================================================
              v2 新增：宣传海报横幅（首屏视觉焦点）
